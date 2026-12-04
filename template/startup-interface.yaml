@@ -1,0 +1,17 @@
+version: 1
+resources:
+  testing.review-policy:
+    path: docs/testing-policy.md
+actions:
+  setup.frontend:
+    argv: [npm, ci, --prefix, frontend]
+  setup.browser-tests:
+    argv: [npm, ci, --prefix, e2e_tests]
+  setup.chromium:
+    argv: [npm, exec, --prefix, e2e_tests, --, playwright, install, --only-shell, chromium]
+  checks.agent-instructions:
+    argv: [python3, tests/test_agent_links_integration.py]
+  checks.build:
+    argv: [npm, run, --prefix, frontend, build]
+  checks.browser:
+    argv: [./e2e_tests/make.sh, test_e2e, --output=node_modules/.cache/factory-playwright]
