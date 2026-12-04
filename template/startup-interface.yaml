@@ -8,7 +8,7 @@ actions:
   setup.browser-tests:
     argv: [npm, ci, --prefix, e2e_tests]
   setup.chromium:
-    argv: [npm, exec, --prefix, e2e_tests, --, playwright, install, --only-shell, chromium]
+    argv: [npm, exec, --prefix, e2e_tests, --, playwright, install, --with-deps, --only-shell, chromium]
   checks.agent-instructions:
     argv: [python3, tests/test_agent_links_integration.py]
   checks.build:
