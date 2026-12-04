@@ -11,6 +11,9 @@ _envops:
   comment_start_string: '§§#'
   comment_end_string: '#§§'
   keep_trailing_newline: true
+_skip_if_exists:
+  - factory.yaml
+  - startup-interface.yaml
 _exclude:
   - .git
   - copier.yml
