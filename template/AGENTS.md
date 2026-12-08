@@ -37,6 +37,9 @@ controls by role and visible label, and never submit test data to live providers
   unnecessary dependencies (ADR 0002).
 - Ship as little client-side JavaScript as possible; prefer native HTML
   elements and keep pages accessible (semantic headings, labels, alt text).
+- Keep browser titles short and descriptive. A product or page name can stand
+  alone. When joining parts, prefer a pipe (`|`) with a space on each side.
+  Other short separators work too. Avoid en dashes, em dashes and marketing slogans.
 - Use descriptive names; booleans start with `is`, `has`, `can` or `should`;
   declare return types on named TypeScript functions.
 - Comment the why, once, at the interface (ADR 0001).
