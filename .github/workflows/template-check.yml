@@ -56,7 +56,7 @@ jobs:
       - name: Check the rendered page
         working-directory: ../generated/frontend/dist
         run: |
-          grep -q '<title>template-check — Coming Soon</title>' index.html
+          grep -Fq '<title>template-check | Coming Soon</title>' index.html
           grep -q 'example.com' index.html
 
   container-e2e:

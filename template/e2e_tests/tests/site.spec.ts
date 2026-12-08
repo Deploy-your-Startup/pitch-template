@@ -7,6 +7,7 @@ test("GIVEN a built site WHEN a visitor opens the homepage THEN its content is v
   // THEN content and the document title are present.
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/\S/);
+  await expect(page).not.toHaveTitle(/[–—]/u);
   await expect(page.locator("main")).toBeVisible();
   await expect(page.locator("main")).not.toHaveText("");
 });
