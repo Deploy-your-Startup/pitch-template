@@ -1,0 +1,20 @@
+version: 1
+resources:
+  testing.review-policy:
+    path: docs/testing-policy.md
+actions:
+  setup.tools:
+    argv: [mise, install]
+  setup.frontend:
+    argv: [mise, exec, --, npm, ci, --prefix, frontend]
+  setup.e2e:
+    argv: [mise, exec, --, npm, ci, --prefix, e2e_tests]
+  setup.chromium:
+    argv: [mise, exec, --, npm, exec, --prefix, e2e_tests, --, playwright, install, --with-deps, --only-shell, chromium]
+  checks.agent-instructions:
+    argv: [python3, tests/test_agent_links_integration.py]
+  checks.build:
+    argv: [mise, run, build]
+  checks.e2e:
+    argv: [mise, run, "e2e:test"]
+    report: e2e_tests/test-results/junit.xml

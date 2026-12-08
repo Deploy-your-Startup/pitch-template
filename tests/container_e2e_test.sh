@@ -26,6 +26,7 @@ run_shard() (
     mkdir -p "$project/reports-$1"
     "${compose[@]}" cp test:/reports/. "$project/reports-$1/"
     test -f "$project/reports-$1/test-results/.last-run.json"
+    grep -q "<testcase " "$project/reports-$1/test-results/junit.xml"
 )
 run_shard 1 & first=$!
 run_shard 2 & second=$!

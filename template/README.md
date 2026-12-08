@@ -30,6 +30,13 @@ restructuring the project.
 ./make.sh build  # static output in frontend/dist/
 ```
 
+Install the browser test tools once, then test the built site:
+
+```bash
+./e2e_tests/make.sh setup_local
+mise run e2e:test
+```
+
 ## Deployment
 
 Every push to `main` that touches `frontend/**` triggers

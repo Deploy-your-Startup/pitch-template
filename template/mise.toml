@@ -6,3 +6,9 @@ run = "./make.sh run"
 
 [tasks.build]
 run = "./make.sh build"
+
+# The browser suite serves the production build.
+[tasks."e2e:test"]
+depends = ["build"]
+dir = "e2e_tests"
+run = "./make.sh test_e2e"

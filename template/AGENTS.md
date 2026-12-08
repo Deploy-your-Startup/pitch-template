@@ -7,6 +7,7 @@ Cloudflare Pages by `.github/workflows/deploy.yml` on every push to `main`.
 ./make.sh run      # local dev server on http://localhost:4321
 ./make.sh build    # static output in frontend/dist/
 ./make.sh preview  # serve the production build locally
+mise run e2e:test  # build the site and test it in a browser
 ```
 
 `make.sh` is the contract for every module: add new commands there and keep
@@ -61,6 +62,7 @@ and arrive through template updates; number project ADRs from 0100 upward.
 - [ADR 0002](docs/architecture/0002-static-landing-page.md) — load for hosting, framework or backend choices.
 - [ADR 0003](docs/architecture/0003-test-strategy.md) — load when writing integration or browser E2E scenarios; includes GIVEN / WHEN / THEN.
 - [ADR 0004](docs/architecture/0004-tests-as-specification.md) — load when specifying behaviour, writing a task or adding a requirement.
+- [ADR 0005](docs/architecture/0005-startup-interface.md) — load when changing the Startup Factory workflow, its checks or mise tasks.
 
 ## Template updates (Copier)
 
