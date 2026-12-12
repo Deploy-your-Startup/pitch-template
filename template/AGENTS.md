@@ -61,6 +61,7 @@ and arrive through template updates; number project ADRs from 0100 upward.
 - [ADR 0002](docs/architecture/0002-static-landing-page.md) — load for hosting, framework or backend choices.
 - [ADR 0003](docs/architecture/0003-test-strategy.md) — load when writing integration or browser E2E scenarios; includes GIVEN / WHEN / THEN.
 - [ADR 0004](docs/architecture/0004-tests-as-specification.md) — load when specifying behaviour, writing a task or adding a requirement.
+- [ADR 0005](docs/architecture/0005-factory-checks.md) — load when changing Factory actions or verification.
 
 ## Template updates (Copier)
 

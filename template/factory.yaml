@@ -1,0 +1,14 @@
+version: 1
+extends: hub
+workflows:
+  feature:
+    stations:
+      specify:
+        inputs: [product.context, testing.review-policy]
+      plan_review:
+        inputs: [testing.review-policy]
+      verify:
+        setup: [setup.browser]
+        checks: [checks.build, checks.docs, checks.browser]
+      review:
+        inputs: [product.context, testing.review-policy]

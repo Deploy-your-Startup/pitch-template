@@ -23,6 +23,8 @@ jobs:
         run: bash tests/agent_instructions_test.sh
       - name: Follow every relative link in the template's Markdown
         run: python3 tests/test_agent_links_integration.py
+      - name: Check Factory contracts and preserve owner edits on update
+        run: uv run --no-project --with copier==9.18.2 python tests/factory_contract.py
       - name: Render the project
         run: >-
           uv run --no-project --with copier==9.18.2 copier copy

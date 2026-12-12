@@ -1,5 +1,8 @@
 _min_copier_version: '9.18.2'
 _subdirectory: template
+_skip_if_exists:
+  - factory.yaml
+  - startup-interface.yaml
 # Render the existing placeholder syntax. Astro expressions and GitHub
 # expressions retain their own delimiters verbatim.
 _templates_suffix: ''
