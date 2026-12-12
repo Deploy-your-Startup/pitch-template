@@ -12,7 +12,7 @@ fi
 
 if [ "$1" == "build" ]; then
   cd frontend
-  npm install
+  npm ci
   npm run build
 fi
 

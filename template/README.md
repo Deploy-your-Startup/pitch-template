@@ -30,6 +30,16 @@ restructuring the project.
 ./make.sh build  # static output in frontend/dist/
 ```
 
+## Factory checks
+
+[factory.yaml](factory.yaml) selects the verification steps for a feature.
+[startup-interface.yaml](startup-interface.yaml) defines the commands and
+project documents. The Windmill worker installs Playwright, builds the
+Astro site, checks documentation links and runs browser tests against the
+local build. The browser check writes a JUnit report. The project's
+approval and launch policy comes from the portfolio. Copier preserves both
+files when updating your project.
+
 ## Deployment
 
 Every push to `main` that touches `frontend/**` triggers
