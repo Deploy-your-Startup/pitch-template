@@ -10,7 +10,7 @@ Astro build alone cannot establish that the generated site works in a browser.
 ## Decision
 
 Declare the project's commands and review documents in
-[startup-interface.yaml](../../startup-interface.yaml). Select them in
+[factory-interface.yaml](../../factory-interface.yaml). Select them in
 [factory.yaml](../../factory.yaml), build from the dependency lockfile and
 exercise the same visitor scenarios used by the container suite. The worker
 runs these commands in its own checkout and records a JUnit report.

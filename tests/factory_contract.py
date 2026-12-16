@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as temp:
             "github_username": "example",
         },
     )
-    interface = yaml.safe_load((site / "startup-interface.yaml").read_text())
+    interface = yaml.safe_load((site / "factory-interface.yaml").read_text())
     line = yaml.safe_load((site / "factory.yaml").read_text())
     assert interface["version"] == line["version"] == 1
     assert line["extends"] == "hub"
@@ -86,7 +86,7 @@ with tempfile.TemporaryDirectory() as temp:
     # THEN Copier keeps both files byte for byte and still applies other updates.
     git(site, "init", "-q")
     owner_files = {}
-    for filename in ("startup-interface.yaml", "factory.yaml"):
+    for filename in ("factory-interface.yaml", "factory.yaml"):
         path = site / filename
         owner_files[path] = "# My project settings\n" + path.read_text()
         path.write_text(owner_files[path])
