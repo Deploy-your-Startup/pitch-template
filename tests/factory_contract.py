@@ -65,7 +65,8 @@ with tempfile.TemporaryDirectory() as temp:
     interface = yaml.safe_load((site / "startup-interface.yaml").read_text())
     line = yaml.safe_load((site / "factory.yaml").read_text())
     assert interface["version"] == line["version"] == 1
-    assert line["extends"] == "hub"
+    assert "extends" not in line
+    assert line["workflows"]["feature"]["stations"]["publish"]["kind"] == "agent"
     feature = line["workflows"]["feature"]
     assert feature.get("acceptance", "plan") == "plan"
     verify = feature["stations"]["verify"]
