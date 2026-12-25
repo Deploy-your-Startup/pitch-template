@@ -33,7 +33,7 @@ restructuring the project.
 ## Factory checks
 
 [factory.yaml](factory.yaml) selects the verification steps for a feature.
-[startup-interface.yaml](startup-interface.yaml) defines the commands and
+[factory-interface.yaml](factory-interface.yaml) defines the commands and
 project documents. The Windmill worker installs Playwright, builds the
 Astro site, checks documentation links and runs browser tests against the
 local build. The browser check writes a JUnit report. The project's
